@@ -1,0 +1,73 @@
+name: Android testing APK
+
+on:
+  push:
+    branches:
+      - arena/f768562b-silaai
+    paths-ignore:
+      - "docs/**"
+      - "README.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build tools
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build web application
+        run: npm run build
+
+      - name: Sync Android project
+        run: npx cap sync android
+
+      - name: Build testing APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Verify APK signature
+        run: |
+          mkdir -p apk-output
+          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/SilaiGuru-AI-testing.apk
+          "${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose apk-output/SilaiGuru-AI-testing.apk
+          cd apk-output
+          sha256sum SilaiGuru-AI-testing.apk > SHA256SUMS.txt
+
+      - name: Upload APK for download
+        uses: actions/upload-artifact@v4
+        with:
+          name: SilaiGuru-AI-testing-apk
+          path: apk-output/*
+          retention-days: 30
