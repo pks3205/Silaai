@@ -1,9 +1,8 @@
-# Test results — 2026-11-27
+# Test results — Hindi blouse revision, 2026-11-27
 
-- `npm test`: **29 passed, 0 failed**. Includes 20 known calculator reference cases plus conversion, parsing, pattern dimensions, invalid-input, layout, alteration and API workflow coverage.
-- API workflow checks include password login, required measurement confirmation, per-user read isolation, cross-account upsert/deletion denial, persisted project progress, server-recomputed patterns, missing AI configuration, export, order/customer ownership, invalid advance rejection, status update and account/session deletion.
-- `npm run build`: **passed** TypeScript and Vite production bundling. PDF engine dynamically imported; initial JS bundle approximately 231 kB / 74 kB gzipped.
-- `node tests/browser/smoke.mjs`: **passed** dashboard, draft generation, tiled PDF download, layout, measurement text parsing and review, registration, private saving and home overflow at 360/393/768/1440 px. No uncaught page exceptions during this journey.
-- `npm audit`: **0 known vulnerabilities** at execution time.
+- `npm test`: **35 passed, 0 failed**. Six new blouse-domain tests cover all 12 catalogue records, Hindi filters, conversion, missing/invalid measurements and instructions. The previous 29 formula/API tests remain passing for preserved legacy code.
+- `npm run build`: **passed**. Active initial JS approximately 208 kB / 64 kB gzip. Devanagari fonts bundled locally; old dashboard/PDF drafting engine are not imported by the current app entry.
+- `npm run test:browser`: **passed** the Hindi blouse workflow: 12 designs, search, front/back view, color/sleeve changes, SVG download, named design save and reload, confirmed 36-inch bust / 30-inch waist -> 91.44 / 76.2 cm, no invented missing fields, measurement reload persistence, cancel/confirm deletion, four viewport widths, no uncaught page errors in the final run.
+- `npx cap sync android`: **passed**; web assets and native plugins synchronized.
 
-These automated checks do **not** verify physical printed dimensions, a garment sewn from the pattern, live external AI responses, production load/security, all screen interactions or Android packaging. PDF download success is not a print-scale certification. A real ruler check and qualified pattern/fit review remain release gates.
+Not verified: installation on a physical Android device, native share UI, a newly compiled APK for this revision, full accessibility, actual garment fit or print scaling. Design sketches are not cutting patterns and no physical accuracy certification is claimed.

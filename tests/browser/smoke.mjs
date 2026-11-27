@@ -20,93 +20,114 @@ const browser = await chromium.launch({
   headless: true,
   env: { ...process.env, LD_LIBRARY_PATH: libs + "/lib" },
 });
-const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1050 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
-await page.goto("http://127.0.0.1:5173");
-await page.waitForSelector("h1");
-await page.screenshot({ path: "/tmp/silaiguru-desktop.png", fullPage: true });
+const base = process.env.BASE_URL || "http://127.0.0.1:5173";
+await page.goto(base);
+await page.waitForSelector(".bDesignCard");
+await page.evaluate(() => document.fonts.ready);
+assert.equal(await page.locator(".bDesignCard").count(), 12);
+assert.equal(await page.locator("html").getAttribute("lang"), "hi");
+await page.screenshot({ path: "/tmp/blouse-desktop.png", fullPage: true });
 await page
-  .getByRole("button", { name: "Create a pattern", exact: false })
+  .getByRole("textbox", { name: "डिज़ाइन खोजें", exact: true })
+  .fill("कीहोल");
+assert.equal(await page.locator(".bDesignCard").count(), 1);
+await page.locator(".bCardTitle").click();
+await page.getByRole("button", { name: "पीछे", exact: true }).click();
+await page
+  .getByRole("img", { name: "ब्लाउज़ का पीछे का सांकेतिक स्केच", exact: true })
+  .waitFor();
+await page.getByRole("button", { name: "सेज हरा", exact: true }).click();
+await page.getByLabel("आस्तीन कैसी रखें?").selectOption("puff");
+await page.getByLabel("सेव करने का नाम").fill("रीना की हरी साड़ी");
+await page
+  .getByRole("textbox", { name: /अपनी बात लिखें/ })
+  .fill("पीछे कीहोल, पफ आस्तीन।");
+const download = page.waitForEvent("download");
+await page.getByRole("button", { name: "स्केच सेव / शेयर करें" }).click();
+assert.ok((await download).suggestedFilename().endsWith(".svg"));
+await page
+  .getByRole("button", { name: "यह डिज़ाइन सेव करें", exact: true })
+  .click();
+await page.waitForSelector('[role="dialog"]', { state: "hidden" });
+await page
+  .getByRole("button", { name: /मेरे डिज़ाइन/ })
   .first()
   .click();
 await page
-  .getByRole("button", { name: "Calculate pattern", exact: true })
-  .click();
-await page.getByRole("heading", { name: "Draft details" }).waitFor();
-const download = page.waitForEvent("download");
-await page.getByRole("button", { name: "A4 PDF", exact: true }).click();
-const pdf = await download;
-assert.ok(pdf.suggestedFilename().endsWith(".pdf"));
-await page.getByRole("button", { name: "Plan fabric layout" }).click();
-await page.getByText("Panel fabric length", { exact: true }).waitFor();
+  .getByRole("heading", { name: "रीना की हरी साड़ी", exact: true })
+  .waitFor();
+await page.reload();
+await page.waitForSelector(".bDesignCard");
 await page
-  .getByRole("button", { name: "Measurement Book", exact: true })
+  .getByRole("button", { name: /मेरे डिज़ाइन/ })
+  .first()
   .click();
 await page
-  .getByRole("button", { name: "Add measurements", exact: true })
-  .click();
+  .getByRole("heading", { name: "रीना की हरी साड़ी", exact: true })
+  .waitFor();
+await page.getByRole("button", { name: "मेरी माप-बुक", exact: true }).click();
+await page.getByRole("button", { name: "नए माप लिखें", exact: true }).click();
+await page.getByRole("textbox", { name: "नाम", exact: true }).fill("रीना");
+await page.getByLabel("आप किस इकाई में लिखेंगे?").selectOption("in");
 await page
-  .getByRole("textbox", { name: "Profile / customer name", exact: true })
-  .fill("Browser test");
+  .getByRole("spinbutton", { name: "बस्ट / छाती का घेरा", exact: true })
+  .fill("36");
 await page
-  .getByRole("textbox", {
-    name: "Paste measurement text (specify cm or in)",
-    exact: true,
-  })
-  .fill("waist: 30 in\nlength: 60 cm");
-await page.getByRole("button", { name: "Parse labeled text" }).click();
-assert.equal(
-  await page
-    .getByRole("spinbutton", { name: "waist (cm)", exact: true })
-    .inputValue(),
-  "76.2",
-);
+  .getByRole("spinbutton", { name: "कमर का घेरा", exact: true })
+  .fill("30");
 await page.getByRole("checkbox").check();
-await page.getByRole("button", { name: "Confirm & save measurements" }).click();
 await page
-  .getByRole("heading", { name: "A home for your creativity." })
-  .waitFor();
-await page
-  .getByRole("textbox", { name: "Your name", exact: true })
-  .fill("Browser Maker");
-await page
-  .getByRole("textbox", { name: "Email", exact: true })
-  .fill("browser-" + Date.now() + "@example.com");
-await page
-  .getByLabel("Password (at least 10 characters)")
-  .fill("browser-password-123");
-await page
-  .getByRole("button", { name: "Create your account", exact: true })
+  .getByRole("button", { name: "जाँचे हुए माप सेव करें", exact: true })
   .click();
+await page.getByRole("heading", { name: "रीना", exact: true }).waitFor();
+assert.match(await page.locator(".bMeasureCard").textContent(), /91.44/);
+assert.match(await page.locator(".bMeasureCard").textContent(), /76.2/);
+assert.equal(await page.locator(".bMeasureCard dd").count(), 2);
+await page.reload();
+await page.waitForSelector(".bDesignCard");
+await page.getByRole("button", { name: "मेरी माप-बुक", exact: true }).click();
+await page.getByRole("heading", { name: "रीना", exact: true }).waitFor();
 await page
-  .getByRole("heading", { name: "Your measurements, digitized." })
-  .waitFor();
-await page.getByRole("button", { name: "Confirm & save measurements" }).click();
-await page.waitForSelector(".modalBackdrop", { state: "hidden" });
+  .getByRole("button", { name: "रीना के माप हटाएँ", exact: true })
+  .click();
+await page.getByRole("button", { name: "नहीं, रहने दें", exact: true }).click();
+assert.equal(await page.locator(".bMeasureCard").count(), 1);
 await page
-  .getByRole("heading", { name: "Browser test", exact: true })
-  .waitFor();
+  .getByRole("button", { name: "रीना के माप हटाएँ", exact: true })
+  .click();
+await page.getByRole("button", { name: "हाँ, हटा दें", exact: true }).click();
+await page.waitForSelector(".bMeasureCard", { state: "hidden" });
 for (const width of [360, 393, 768, 1440]) {
   await page.setViewportSize({ width, height: 900 });
-  await page.goto("http://127.0.0.1:5173");
-  await page.waitForSelector(".hero");
+  await page.goto(base);
+  await page.waitForSelector(".bDesignCard");
   assert.equal(
     await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
     ),
     false,
-    `overflow at ${width}`,
+    `page overflow at ${width}`,
   );
   if (width === 393)
-    await page.screenshot({
-      path: "/tmp/silaiguru-mobile.png",
-      fullPage: true,
-    });
+    await page.screenshot({ path: "/tmp/blouse-mobile.png", fullPage: true });
+  await page.locator(".bCardTitle").first().click();
+  await page.getByRole("dialog").waitFor();
+  assert.equal(
+    await page.evaluate(
+      () =>
+        document.querySelector('[role="dialog"]').scrollWidth >
+        document.querySelector('[role="dialog"]').clientWidth + 1,
+    ),
+    false,
+    `dialog overflow at ${width}`,
+  );
+  await page.getByRole("button", { name: "बंद करें", exact: true }).click();
 }
-await page.request.delete("http://127.0.0.1:5173/api/account");
 assert.deepEqual(errors, []);
 console.log(
-  "PASS: dashboard, pattern, PDF download, cutting layout, measurement import, registration, private persistence, 4 viewport widths, no runtime errors",
+  "PASS: 12 blouse designs, Hindi search, front/back view, color/sleeve customization, SVG export, save/reload, inch-to-cm measurements, no invented missing values, delete confirmation, 4 viewport widths, no page exceptions",
 );
 await browser.close();

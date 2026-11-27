@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 const config: CapacitorConfig = {
   appId: "com.silaiguru.app",
-  appName: "SilaiGuru AI",
+  appName: "सिलाईगुरु ब्लाउज़",
   webDir: "dist",
   android: {
     allowMixedContent: false,

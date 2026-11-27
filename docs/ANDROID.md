@@ -26,3 +26,7 @@ PDF/SVG/JSON exports are written to app-private cache and opened with the Androi
 ## Testing boundary
 
 Web build, deterministic tests and native project synchronization can be checked locally. APK assembly and signature verification run in GitHub Actions. Installing, rotating, backgrounding and resuming the app, native share-sheet exports, accessibility, file picking and physical print scaling need real-device testing. A debug APK is not a Play Store release or a production-security certification.
+
+## Current revision: blouse-only Hindi app
+
+The active web entry now renders only the Hindi blouse selector. Android versionCode is 2 and versionName is `0.2.0-blouse-testing`. The new storage adapter is `src/blouse/storage.ts` with its own versioned key. Old native record storage is retained but not surfaced or migrated. No backend is called by the active app. The older build instructions and device-storage cautions still apply, but the previous skirt/business/chat screens are not exposed.

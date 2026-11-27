@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">SilaiGuru AI</string>
-    <string name="title_activity_main">SilaiGuru AI</string>
+    <string name="app_name">सिलाईगुरु ब्लाउज़</string>
+    <string name="title_activity_main">सिलाईगुरु ब्लाउज़</string>
     <string name="package_name">com.silaiguru.app</string>
     <string name="custom_url_scheme">com.silaiguru.app</string>
 </resources>
