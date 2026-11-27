@@ -1,0 +1,92 @@
+export const garments = [
+  {
+    name: "Everyday kurti",
+    category: "Women",
+    level: "Beginner",
+    color: "sage",
+    shape: "kurti",
+    fabric: "Cotton · Linen",
+  },
+  {
+    name: "Classic blouse",
+    category: "Women",
+    level: "Intermediate",
+    color: "rose",
+    shape: "blouse",
+    fabric: "Cotton · Silk",
+  },
+  {
+    name: "Full-circle skirt",
+    category: "Women",
+    level: "Beginner",
+    color: "sand",
+    shape: "skirt",
+    fabric: "Cotton · Rayon",
+  },
+  {
+    name: "Classic shirt",
+    category: "Men",
+    level: "Intermediate",
+    color: "blue",
+    shape: "shirt",
+    fabric: "Cotton · Linen",
+  },
+  {
+    name: "Little day dress",
+    category: "Kids",
+    level: "Intermediate",
+    color: "lavender",
+    shape: "dress",
+    fabric: "Cotton",
+  },
+];
+export const steps = [
+  [
+    "Confirm your measurements",
+    "Measure the natural waist without pulling the tape tight. Verify skirt length from waist to desired hem. Compare the saved profile with the wearer.",
+    "Tape measure",
+    "A relaxed tape should sit level around the waist.",
+  ],
+  [
+    "Prepare your fabric",
+    "Prewash as appropriate, dry and press. Check shrinkage and print direction. Use stable woven cotton for a first project.",
+    "Iron, fabric",
+    "Fabric is dry, smooth and on grain.",
+  ],
+  [
+    "Print and test the pattern",
+    "Print at 100% / actual size, never fit-to-page. Measure the 10 cm calibration square with a physical ruler. Assemble numbered pages using alignment crosses. Make a toile (a test garment) before cutting good fabric.",
+    "Printer, ruler, paper tape",
+    "Both calibration-square sides measure exactly 10 cm.",
+  ],
+  [
+    "Mark four quarter panels",
+    "Use the layout as a conservative bounding-box placement guide. All four panels have waist and hem arcs. Keep each panel’s straight grain parallel to the selvage. Mark seam lines, waist and grain arrows.",
+    "Chalk, pins",
+    "Four panels; direction and seam lines checked.",
+  ],
+  [
+    "Cut carefully",
+    "Cut along the outer cutting line, not the dashed stitching line. Cut four panels singly. Cut waistband separately; its fabric is not included in the panel layout.",
+    "Fabric shears",
+    "Four matching panels with no accidental folds.",
+  ],
+  [
+    "Join the panels",
+    "With right sides together, stitch panel edges using the configured seam allowance. Leave an opening in one seam for your chosen closure. Finish raw edges and press seams open.",
+    "Machine, matching thread",
+    "Waist seam circumference matches waist plus ease.",
+  ],
+  [
+    "Fit and attach a waistband",
+    "Baste and try on. Prepare a separately drafted waistband and suitable zipper or closure. This pattern does not draft the waistband or closure; fit these on the toile with a sewing reference or instructor.",
+    "Pins, zipper, waistband",
+    "Comfortable fit; closure secured without strain.",
+  ],
+  [
+    "Let hang, hem and finish",
+    "Allow bias areas to hang 24–48 hours, then level the hem on the wearer. Turn the configured hem allowance in narrow stages, stitch, press and inspect.",
+    "Hem gauge, iron",
+    "Level hem, secure seams and comfortable movement.",
+  ],
+];

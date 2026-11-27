@@ -1,0 +1,44 @@
+// Deployment target blueprint. The runnable local API currently uses node:sqlite.
+// Do not run migrations expecting the SQLite API to use this database.
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+model User {
+  id String @id @default(cuid())
+  email String @unique
+  name String
+  passwordHash String
+  createdAt DateTime @default(now())
+  sessions Session[]
+  records PrivateRecord[]
+}
+model Session {
+  token String @id
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  expiresAt DateTime
+  @@index([userId,expiresAt])
+}
+model PrivateRecord {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  kind RecordKind
+  data Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([userId,kind,updatedAt])
+}
+enum RecordKind {
+  profiles
+  projects
+  customers
+  orders
+  patterns
+  preferences
+  lessons
+}

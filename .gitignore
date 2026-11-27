@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/
+.env
+*.log
+
+*.tsbuildinfo
+*.jks
+*.keystore
+apk-output/
+
+.cache/
