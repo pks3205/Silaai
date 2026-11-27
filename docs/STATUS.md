@@ -28,7 +28,7 @@ The user explicitly replaced the broad tailoring dashboard with a simple Hindi, 
 
 ## Android build status
 
-The Android project is synchronized with the new UI (version code 2). Local Android compilation is unavailable because this sandbox has no JDK/SDK. The user-managed GitHub workflow must succeed before an APK can be claimed. Refer to the actual run status rather than assuming source changes produced an APK.
+The Android project is synchronized with the new UI (version code 2). GitHub Actions run **46029694987**, source commit **1baf22e**, completed successfully: APK assembly, apksigner verification and artifact upload all passed. Artifact ID **15214505293** is `SilaiGuru-AI-testing-apk`. Download: https://github.com/pks3205/Silaai/actions/runs/46029694987/artifacts/15214505293 . Physical-device installation and native interactions remain untested. Local compilation is unavailable because this sandbox has no JDK/SDK.
 
 ## Data
 

@@ -57,3 +57,7 @@ SVG/JSON exports use the Android share sheet, or normal downloads in a browser. 
 - `src/fileExport.ts`: browser download/native-share adapter.
 
 The previous larger workspace remains in `src/LegacyWorkspace.tsx` as a **retired reference**, not imported by the current entry point and not included in the active app bundle. Older backend, formulas and their tests are preserved to avoid destroying working source. Their historical documentation is in `docs/LEGACY-README.md` and `docs/LEGACY-STATUS.md`; it does not describe the active UI.
+
+## Current Android download
+
+The blouse-only debug APK build succeeded in [run 46029694987](https://github.com/pks3205/Silaai/actions/runs/46029694987). Download the [APK artifact ZIP](https://github.com/pks3205/Silaai/actions/runs/46029694987/artifacts/15214505293) while signed in to GitHub, extract it, then install `SilaiGuru-AI-testing.apk`. The artifact has 30-day retention. Assembly and signature checks passed; physical-device testing remains pending.
