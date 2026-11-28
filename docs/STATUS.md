@@ -30,7 +30,7 @@ The user explicitly replaced the broad tailoring dashboard with a simple Hindi, 
 
 ## Android build status
 
-The Android project now targets version code 3 for the cutting guide. The following successful run is the **previous** version without cutting layouts: GitHub Actions run **46029694987**, source commit **1baf22e**, completed successfully: APK assembly, apksigner verification and artifact upload all passed. Artifact ID **15214505293** is `SilaiGuru-AI-testing-apk`. Download: https://github.com/pks3205/Silaai/actions/runs/46029694987/artifacts/15214505293 . Physical-device installation and native interactions remain untested. Local compilation is unavailable because this sandbox has no JDK/SDK.
+Version code **3**, `0.3.0-blouse-cutting-testing`, successfully built in GitHub Actions [run 46111837001](https://github.com/pks3205/Silaai/actions/runs/46111837001) from commit `68a5263`. Assembly, signature verification and artifact upload passed. [APK artifact ZIP](https://github.com/pks3205/Silaai/actions/runs/46111837001/artifacts/15250036401), artifact ID `15250036401`, reported ZIP size 4,358,633 bytes. Real Android installation and native interactions remain untested. The previous version-code-2 APK does not contain the cutting guide.
 
 ## Data
 

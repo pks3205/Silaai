@@ -62,6 +62,6 @@ The previous larger workspace remains in `src/LegacyWorkspace.tsx` as a **retire
 
 Every design now has **कटिंग समझें**: front/back/sleeve teaching diagrams, two actual single-layer paper-pattern placement methods, configurable pieces, grain arrows, available-fabric shortfall warnings, SVG export and a Hindi preparation checklist. Fill real, verified full paper-pattern dimensions including allowances—not body circumferences. No automatic fitted blouse drafting is claimed. See [cutting limits and algorithms](docs/CUTTING.md).
 
-## Previous Android download (before cutting guide)
+## Current Android download — with cutting guide
 
-The blouse-only debug APK build succeeded in [run 46029694987](https://github.com/pks3205/Silaai/actions/runs/46029694987). Download the [APK artifact ZIP](https://github.com/pks3205/Silaai/actions/runs/46029694987/artifacts/15214505293) while signed in to GitHub, extract it, then install `SilaiGuru-AI-testing.apk`. The artifact has 30-day retention. Assembly and signature checks passed; physical-device testing remains pending.
+The blouse-only debug APK build succeeded in [run 46111837001](https://github.com/pks3205/Silaai/actions/runs/46111837001). Download the [APK artifact ZIP](https://github.com/pks3205/Silaai/actions/runs/46111837001/artifacts/15250036401) while signed in to GitHub, extract it, then install `SilaiGuru-AI-testing.apk`. The artifact has 30-day retention. Assembly and signature checks passed; physical-device testing remains pending.

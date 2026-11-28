@@ -16,3 +16,7 @@ GitHub Actions run [46029694987](https://github.com/pks3205/Silaai/actions/runs/
 Seven new deterministic tests cover design-specific blank paper inputs, a known shelf reference, two distinct ordering results, per-piece nonrotation/bounds/nonoverlap, invalid dimensions, oversize rejection and quantity/output limits. The known paper rectangles occupy 91 cm with width-first and 71 cm with length-first at 110 cm usable width and 1 cm gap.
 
 Browser smoke additionally passes piece-diagram switching, confirmation-gated empty inputs, both actual layouts, available-fabric shortfall warnings, five numbered placements, SVG export, checklist interaction, stale-output invalidation, oversize errors and cutting-dialog overflow at 360/393/768/1440 px. This does not verify a fitted blouse block or physical cut/fit accuracy.
+
+## Cutting-guide Android CI result
+
+Run [46111837001](https://github.com/pks3205/Silaai/actions/runs/46111837001) succeeded for source commit `68a5263`: all tests/build steps, APK assembly, apksigner verification and artifact upload passed. Version code 3 artifact [15250036401](https://github.com/pks3205/Silaai/actions/runs/46111837001/artifacts/15250036401) contains the new cutting-guide build. Native interaction and real fit/printing still require physical-device/pattern checks.
