@@ -23,7 +23,8 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 1440, height: 1050 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
-const base = process.env.BASE_URL || "http://127.0.0.1:5173";
+const base =
+  (process.env.BASE_URL || "http://127.0.0.1:5173") + "/?view=designs";
 await page.goto(base);
 await page.waitForSelector(".bDesignCard");
 await page.evaluate(() => document.fonts.ready);

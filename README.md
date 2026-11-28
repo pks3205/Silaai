@@ -65,3 +65,6 @@ Every design now has **कटिंग समझें**: front/back/sleeve teac
 ## Current Android download — with cutting guide
 
 The blouse-only debug APK build succeeded in [run 46111837001](https://github.com/pks3205/Silaai/actions/runs/46111837001). Download the [APK artifact ZIP](https://github.com/pks3205/Silaai/actions/runs/46111837001/artifacts/15250036401) while signed in to GitHub, extract it, then install `SilaiGuru-AI-testing.apk`. The artifact has 30-day retention. Assembly and signature checks passed; physical-device testing remains pending.
+
+## New: आसान guided blouse studio (0.4.0 testing)
+The default Hindi home now starts with three original **illustrative practice templates**. Name/save a blouse, inspect every part, compare two single-layer box layouts, and follow persistent assembly checklists. These are **not fitted/validated cutting patterns**. Existing designs and measurement book are preserved under “बाकी 12 ब्लाउज़ डिज़ाइन”. See [guided studio documentation and sources](docs/GUIDED-STUDIO.md). Run `node tests/browser/studio.mjs` in addition to the previous browser suite.
