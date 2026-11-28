@@ -1,0 +1,606 @@
+.bCuttingDialog {
+  width: 1040px;
+  padding: 32px 36px;
+}
+.cGuide {
+  min-width: 0;
+}
+.cBack {
+  font-size: 11px;
+  padding: 9px 13px;
+  margin: 0 0 24px;
+  min-height: 44px;
+}
+.cGuide > h2 {
+  font-size: 29px;
+  margin-top: 9px;
+}
+.cIntro {
+  font-size: 12px;
+  color: #a58c78;
+  line-height: 1.9;
+  margin-bottom: 24px;
+}
+.cTabs {
+  display: flex;
+  gap: 10px;
+  padding: 5px;
+  background: #f1e9df;
+  border: 1px solid #e8dccd;
+  border-radius: 6px;
+  margin-bottom: 26px;
+}
+.cTabs button {
+  flex: 1;
+  padding: 12px 15px;
+  border-radius: 4px;
+  min-height: 46px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #a18a77;
+}
+.cTabs button.active {
+  background: #fffaf3;
+  color: #824c60;
+  box-shadow: 0 1px 4px #00000006;
+}
+.cParts {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 30px;
+}
+.cParts .bSegment {
+  width: max-content;
+}
+.cDiagram {
+  background: #f7f1e8;
+  border: 1px solid #e9dece;
+  border-radius: 6px;
+  margin-top: 16px;
+  padding: 18px;
+}
+.cDiagram svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.cDiagram text {
+  font-family: "Noto Sans Devanagari", sans-serif;
+  font-size: 9px;
+  fill: #aa8d71;
+}
+.cLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  font-size: 9px;
+  color: #b09983;
+  margin-top: 15px;
+}
+.cLegend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cLegend i {
+  width: 16px;
+  border-top: 1px solid #9d725c;
+}
+.cLegend i.dashed {
+  border-top: 1px dashed #9d725c;
+}
+.cPartInfo {
+  padding-top: 12px;
+}
+.cPartInfo h3 {
+  font-size: 19px;
+  font-weight: 500;
+  color: #896551;
+  line-height: 1.8;
+}
+.cPartInfo p {
+  font-size: 12px;
+  color: #ac917c;
+  line-height: 2;
+}
+.cPieceList {
+  border-top: 1px solid #e9dccd;
+  margin-top: 20px;
+}
+.cPieceList > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 0;
+  border-bottom: 1px solid #ede2d5;
+  font-size: 11px;
+  color: #a58b74;
+  gap: 14px;
+}
+.cPieceList strong {
+  font-weight: 500;
+  color: #97715b;
+  white-space: nowrap;
+}
+.cPartInfo > small {
+  font-size: 9px;
+  display: block;
+  margin-top: 15px;
+  color: #b69b83;
+  line-height: 1.9;
+}
+.cNext {
+  margin-top: 20px;
+}
+.cLayoutWarning {
+  display: flex;
+  gap: 12px;
+  background: #f4ede2;
+  border: 1px solid #e8d7be;
+  padding: 16px;
+  border-radius: 5px;
+  color: #af8b61;
+  margin-bottom: 22px;
+}
+.cLayoutWarning p {
+  font-size: 11px;
+  color: #a18567;
+  line-height: 2;
+  margin: 0;
+}
+.cLayoutWarning strong {
+  font-weight: 500;
+  color: #977659;
+}
+.cLayoutWarning > svg {
+  margin-top: 3px;
+}
+.cFabricFields {
+  display: grid;
+  grid-template-columns: 1.25fr 1.25fr 0.8fr;
+  gap: 20px;
+}
+.cFabricFields .bField {
+  font-size: 11px;
+  line-height: 1.8;
+}
+.cPieceTable {
+  border: 1px solid #e5d9c9;
+  border-radius: 5px;
+  background: #fcf8f1;
+  margin: 18px 0;
+}
+.cPieceRow {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 0.7fr 44px;
+  gap: 12px;
+  align-items: end;
+  border-bottom: 1px solid #eadfce;
+  padding: 16px;
+}
+.cPieceRow:last-child {
+  border: 0;
+}
+.cPieceRow .bField {
+  font-size: 10px;
+  margin: 0;
+}
+.cPieceRow .bField input {
+  font-size: 12px;
+  padding: 10px;
+  min-height: 45px;
+}
+.cPieceRow .bIcon {
+  margin-bottom: 1px;
+}
+.cResults {
+  border-top: 1px solid #e9d9c7;
+  margin-top: 30px;
+  padding-top: 24px;
+}
+.cResults > h3 {
+  font-size: 20px;
+  color: #8e6853;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+.cCompare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.cCompare button {
+  text-align: left;
+  border: 1px solid #e2d5c4;
+  border-radius: 6px;
+  padding: 16px 19px;
+  background: #f9f4ec;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #ac8f73;
+}
+.cCompare button.active {
+  background: #f1e5e7;
+  border-color: #bd96a0;
+  color: #895467;
+}
+.cCompare button small {
+  font-size: 10px;
+}
+.cCompare button strong {
+  font-size: 19px;
+  font-weight: 500;
+}
+.cCompare button span {
+  font-size: 9px;
+}
+.cShort {
+  background: #f9eae5;
+  border-color: #e6c6b9;
+}
+.cLayoutCanvas {
+  margin-top: 22px;
+  max-height: 620px;
+  overflow: auto;
+  background: #fffdf7;
+  border: 1px solid #e6d9c8;
+  border-radius: 6px;
+  padding: 10px;
+}
+.cLayoutCanvas > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: 780px;
+  margin: auto;
+}
+.cLayoutCanvas text {
+  font-family: "Noto Sans Devanagari", sans-serif;
+}
+.cPlacementList {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+  margin: 20px 0 0;
+}
+.cPlacementList li {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee1d0;
+}
+.cPlacementList strong {
+  font-size: 11px;
+  font-weight: 500;
+  color: #95745b;
+  display: block;
+  margin-bottom: 7px;
+}
+.cPlacementList span {
+  display: block;
+  font-size: 9px;
+  color: #ad9277;
+  line-height: 1.9;
+}
+.cSteps {
+  padding: 0;
+  list-style: none;
+  margin-top: 30px;
+}
+.cSteps > li {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 19px 0;
+  border-bottom: 1px solid #eadccb;
+}
+.cSteps > li > span {
+  height: 35px;
+  width: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #eee3d6;
+  font-size: 13px;
+  color: #a2886d;
+}
+.cSteps h3 {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.8;
+  color: #926b52;
+  margin: 2px 0 8px;
+}
+.cSteps p {
+  font-size: 12px;
+  color: #aa8e74;
+  line-height: 2;
+  margin-bottom: 8px;
+}
+.cSteps button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 10px;
+  color: #a78667;
+}
+.cSteps button > span {
+  height: 21px;
+  width: 21px;
+  border-radius: 3px;
+  border: 1px solid #c8af92;
+  background: #fffaf1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cSteps button[aria-pressed="true"] {
+  color: #6a835c;
+}
+.cSteps button[aria-pressed="true"] > span {
+  background: #e3e8d9;
+  border-color: #afbd98;
+}
+.cEphemeral {
+  font-size: 10px;
+  color: #b59b80;
+  line-height: 1.9;
+  margin-top: 20px;
+}
+.cStatus {
+  font-size: 11px;
+  color: #79876a;
+  background: #eff0e7;
+  border: 1px solid #e0e4d1;
+  border-radius: 5px;
+  padding: 12px;
+  line-height: 1.9;
+  margin-top: 18px;
+}
+.cOpen {
+  margin-top: 15px;
+  font-size: 11px;
+  line-height: 1.8;
+  gap: 8px;
+  padding: 11px 10px;
+  justify-content: space-between;
+}
+@media (max-width: 800px) {
+  .bCuttingDialog {
+    padding: 29px 22px;
+  }
+  .cParts {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .cDiagram {
+    max-width: 480px;
+  }
+  .cPartInfo {
+    padding-top: 0;
+  }
+  .cPartInfo h3 {
+    margin-bottom: 10px;
+  }
+  .cFabricFields {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 15px;
+  }
+  .cFabricFields > .bField:last-child {
+    max-width: 220px;
+  }
+  .cPieceRow {
+    grid-template-columns: 1.1fr 1fr 1fr 60px 38px;
+    gap: 8px;
+    padding: 13px 10px;
+  }
+  .cPieceRow .bField {
+    font-size: 9px;
+  }
+  .cTabs button {
+    font-size: 10px;
+    padding: 10px;
+  }
+  .cTabs {
+    gap: 5px;
+  }
+  .cLayoutCanvas {
+    max-height: 500px;
+  }
+  .cLayoutCanvas > svg {
+    min-width: 350px;
+  }
+}
+@media (max-width: 560px) {
+  .bCuttingDialog {
+    padding: 27px 17px;
+  }
+  .cGuide > h2 {
+    font-size: 25px;
+  }
+  .cIntro {
+    font-size: 11px;
+  }
+  .cBack {
+    font-size: 10px;
+    margin-bottom: 20px;
+  }
+  .cTabs {
+    gap: 3px;
+    padding: 4px;
+    margin-bottom: 20px;
+  }
+  .cTabs button {
+    font-size: 9px;
+    padding: 10px 6px;
+    min-height: 48px;
+    line-height: 1.8;
+  }
+  .cParts .bSegment button {
+    font-size: 11px;
+    padding: 10px 20px;
+  }
+  .cDiagram {
+    padding: 10px;
+  }
+  .cPartInfo h3 {
+    font-size: 18px;
+  }
+  .cPartInfo p {
+    font-size: 12px;
+  }
+  .cPieceList > div {
+    font-size: 11px;
+  }
+  .cLegend {
+    font-size: 8px;
+    gap: 10px;
+  }
+  .cNext {
+    width: 100%;
+    font-size: 12px;
+  }
+  .cFabricFields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .cFabricFields .bField {
+    font-size: 11px;
+    margin: 12px 0;
+  }
+  .cFabricFields > .bField:last-child {
+    max-width: none;
+  }
+  .cLayoutWarning {
+    padding: 13px;
+    gap: 8px;
+  }
+  .cLayoutWarning p {
+    font-size: 10px;
+  }
+  .cLayoutWarning > svg {
+    width: 19px;
+  }
+  .cPieceRow {
+    grid-template-columns: 1fr 1fr 1fr 38px;
+    gap: 10px;
+    padding: 13px 10px;
+  }
+  .cPieceRow > .bField:first-child {
+    grid-column: 1/-1;
+  }
+  .cPieceRow > .bField {
+    font-size: 9px;
+  }
+  .cPieceRow .bField input {
+    font-size: 16px;
+    min-height: 48px;
+    padding: 10px 6px;
+  }
+  .cPieceRow .bIcon {
+    width: 38px;
+    min-width: 38px;
+  }
+  .cCompare {
+    gap: 9px;
+  }
+  .cCompare button {
+    padding: 12px 10px;
+    gap: 9px;
+  }
+  .cCompare button small {
+    font-size: 8px;
+    line-height: 1.8;
+  }
+  .cCompare button strong {
+    font-size: 16px;
+    line-height: 1.9;
+  }
+  .cCompare button span {
+    font-size: 8px;
+    line-height: 1.8;
+  }
+  .cLayoutCanvas {
+    padding: 4px;
+    max-height: 520px;
+  }
+  .cLayoutCanvas > svg {
+    min-width: 0;
+  }
+  .cResults > h3 {
+    font-size: 18px;
+  }
+  .cPlacementList {
+    grid-template-columns: 1fr;
+    gap: 3px;
+    margin-top: 14px;
+  }
+  .cPlacementList strong {
+    font-size: 11px;
+  }
+  .cPlacementList span {
+    font-size: 10px;
+  }
+  .cResults .bInlineButtons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .cResults .bInlineButtons > .bButton {
+    font-size: 12px;
+  }
+  .cSteps > li {
+    gap: 12px;
+  }
+  .cSteps > li > span {
+    height: 30px;
+    width: 30px;
+    font-size: 12px;
+  }
+  .cSteps h3 {
+    font-size: 15px;
+  }
+  .cSteps p {
+    font-size: 11px;
+  }
+  .cSteps button {
+    font-size: 10px;
+  }
+  .cOpen {
+    font-size: 10px;
+    padding: 11px 9px;
+    gap: 4px;
+  }
+  .cOpen svg {
+    width: 15px;
+  }
+}
+.cCardEntry {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: 10px;
+  color: #a28470;
+  padding: 8px 0;
+  margin-top: 3px;
+}
+.cCardEntry:hover {
+  color: #74354b;
+}
+.cCardEntry > svg:last-child {
+  margin-left: 4px;
+}
+@media (max-width: 560px) {
+  .cCardEntry {
+    font-size: 9px;
+    gap: 5px;
+  }
+  .cCardEntry > svg {
+    width: 13px;
+  }
+}

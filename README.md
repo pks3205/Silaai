@@ -29,7 +29,7 @@ Browser records use localStorage. Android records use Capacitor Preferences unde
 ## Test and build
 
 ```sh
-npm test                   # 35 unit/API test cases including preserved legacy arithmetic
+npm test                   # 42 unit/API test cases including cutting layout checks
 npm run build              # TypeScript and production Vite build
 npm run test:browser       # run while Vite is serving port 5173
 npm run android:sync       # build and sync the new blouse UI to Capacitor
@@ -40,7 +40,7 @@ Browser smoke tests cover Hindi search, design customization, front/back views, 
 
 ## Android
 
-The existing Android project now packages the Hindi blouse app with version code **2** and version name `0.2.0-blouse-testing`. Keep package ID `com.silaiguru.app` to maintain app identity. An APK only exists after the GitHub Actions build succeeds. The source update does not itself mean an APK has been compiled or installed.
+The existing Android project now packages the Hindi blouse app with version code **3** and version name `0.3.0-blouse-cutting-testing`. Keep package ID `com.silaiguru.app` to maintain app identity. An APK only exists after the GitHub Actions build succeeds. The source update does not itself mean an APK has been compiled or installed.
 
 The user-managed `.github/workflows/android-apk.yml` builds a debug APK and uploads an Actions artifact. Fresh CI runners can create different debug signing keys, so installing over an older testing APK may fail; export data before uninstalling. The artifact may retain the generic filename `SilaiGuru-AI-testing.apk`, but contains the blouse-only app from the build commit.
 
@@ -58,6 +58,10 @@ SVG/JSON exports use the Android share sheet, or normal downloads in a browser. 
 
 The previous larger workspace remains in `src/LegacyWorkspace.tsx` as a **retired reference**, not imported by the current entry point and not included in the active app bundle. Older backend, formulas and their tests are preserved to avoid destroying working source. Their historical documentation is in `docs/LEGACY-README.md` and `docs/LEGACY-STATUS.md`; it does not describe the active UI.
 
-## Current Android download
+## Cutting and layout guide
+
+Every design now has **कटिंग समझें**: front/back/sleeve teaching diagrams, two actual single-layer paper-pattern placement methods, configurable pieces, grain arrows, available-fabric shortfall warnings, SVG export and a Hindi preparation checklist. Fill real, verified full paper-pattern dimensions including allowances—not body circumferences. No automatic fitted blouse drafting is claimed. See [cutting limits and algorithms](docs/CUTTING.md).
+
+## Previous Android download (before cutting guide)
 
 The blouse-only debug APK build succeeded in [run 46029694987](https://github.com/pks3205/Silaai/actions/runs/46029694987). Download the [APK artifact ZIP](https://github.com/pks3205/Silaai/actions/runs/46029694987/artifacts/15214505293) while signed in to GitHub, extract it, then install `SilaiGuru-AI-testing.apk`. The artifact has 30-day retention. Assembly and signature checks passed; physical-device testing remains pending.

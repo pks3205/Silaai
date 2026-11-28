@@ -126,8 +126,104 @@ for (const width of [360, 393, 768, 1440]) {
   );
   await page.getByRole("button", { name: "बंद करें", exact: true }).click();
 }
+// Cutting guide: no inferred paper sizes; two real packing alternatives.
+await page.setViewportSize({ width: 1100, height: 900 });
+await page.goto(base);
+await page.waitForSelector(".bDesignCard");
+await page.locator(".bCardTitle").first().click();
+await page
+  .getByRole("button", { name: "कटिंग और कपड़े का लेआउट देखें", exact: true })
+  .click();
+await page
+  .getByRole("heading", { name: "कटिंग कैसे होगी?", exact: true })
+  .waitFor();
+await page.getByRole("button", { name: "आस्तीन", exact: true }).click();
+await page
+  .getByRole("img", { name: "आस्तीन का सांकेतिक कटिंग चित्र", exact: true })
+  .waitFor();
+await page.getByRole("button", { name: "२. कपड़े पर लेआउट", exact: true }).click();
+assert.equal(
+  await page
+    .getByRole("spinbutton", { name: "front चौड़ाई", exact: true })
+    .inputValue(),
+  "",
+);
+assert.equal(
+  await page
+    .getByRole("button", { name: "दो लेआउट बनाएँ", exact: true })
+    .isDisabled(),
+  true,
+);
+await page.getByLabel("कपड़े की इस्तेमाल लायक चौड़ाई (सेमी)").fill("110");
+await page.getByLabel("पास में कुल लंबाई (सेमी, वैकल्पिक)").fill("60");
+for (const [id, w, l] of [
+  ["front", "40", "45"],
+  ["back", "25", "45"],
+  ["sleeve", "30", "25"],
+]) {
+  await page
+    .getByRole("spinbutton", { name: id + " चौड़ाई", exact: true })
+    .fill(w);
+  await page
+    .getByRole("spinbutton", { name: id + " लंबाई", exact: true })
+    .fill(l);
+}
+await page.getByRole("checkbox").check();
+await page.getByRole("button", { name: "दो लेआउट बनाएँ", exact: true }).click();
+await page
+  .getByRole("img", { name: "कपड़े पर कटिंग बॉक्स लेआउट 1", exact: true })
+  .waitFor();
+assert.match(await page.locator(".cCompare").textContent(), /91.0/);
+assert.match(await page.locator(".cCompare").textContent(), /71.0/);
+assert.equal(await page.locator(".cPlacementList li").count(), 5);
+assert.match(await page.locator(".cShort").textContent(), /31.0/);
+await page.locator(".cCompare button").nth(1).click();
+assert.match(await page.locator(".cShort").textContent(), /11.0/);
+const cuttingDownload = page.waitForEvent("download");
+await page
+  .getByRole("button", { name: "लेआउट सेव / शेयर करें", exact: true })
+  .click();
+assert.equal(
+  (await cuttingDownload).suggestedFilename(),
+  "SilaiGuru-blouse-layout.svg",
+);
+for (const width of [360, 393, 768, 1440]) {
+  await page.setViewportSize({ width, height: 900 });
+  assert.equal(
+    await page.evaluate(
+      () =>
+        document.querySelector('[role="dialog"]').scrollWidth >
+        document.querySelector('[role="dialog"]').clientWidth + 1,
+    ),
+    false,
+    `cutting dialog overflow at ${width}`,
+  );
+}
+await page.setViewportSize({ width: 1100, height: 900 });
+await page.screenshot({
+  path: "/tmp/blouse-cutting-layout.png",
+  fullPage: true,
+});
+await page.getByRole("button", { name: "३. काटने का क्रम", exact: true }).click();
+await page
+  .getByRole("button", { name: "मैंने यह जाँच लिया", exact: true })
+  .first()
+  .click();
+assert.equal(
+  await page.getByRole("button", { name: "जाँच ली है", exact: true }).count(),
+  1,
+);
+await page.getByRole("button", { name: "२. कपड़े पर लेआउट", exact: true }).click();
+await page
+  .getByRole("spinbutton", { name: "front चौड़ाई", exact: true })
+  .fill("120");
+assert.equal(await page.locator(".cResults").count(), 0);
+await page.getByRole("checkbox").check();
+await page.getByRole("button", { name: "दो लेआउट बनाएँ", exact: true }).click();
+await page.getByRole("alert").waitFor();
+assert.match(await page.getByRole("alert").textContent(), /ज़्यादा/);
 assert.deepEqual(errors, []);
 console.log(
-  "PASS: 12 blouse designs, Hindi search, front/back view, color/sleeve customization, SVG export, save/reload, inch-to-cm measurements, no invented missing values, delete confirmation, 4 viewport widths, no page exceptions",
+  "PASS: 12 blouse designs, Hindi search, front/back view, color/sleeve customization, SVG export, save/reload, inch-to-cm measurements, no invented missing values, delete confirmation, 4 viewport widths, cutting-piece guide, two measured layouts, short-fabric warning, layout export, no-overflow cutting dialog, stale-result invalidation, oversize rejection, no page exceptions",
 );
 await browser.close();

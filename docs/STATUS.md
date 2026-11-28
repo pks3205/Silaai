@@ -12,7 +12,9 @@ The user explicitly replaced the broad tailoring dashboard with a simple Hindi, 
 - No horizontal page/dialog overflow at 360, 393, 768 and 1440 px in the smoke journey.
 - No uncaught browser page exceptions during the final smoke run.
 - TypeScript and production build.
-- 35 passing unit/API test cases (six blouse-domain tests plus 29 preserved legacy tests).
+- 42 passing unit/API test cases (six blouse-domain, seven cutting-layout tests and 29 preserved legacy tests).
+
+- Cutting guide: separate schematic piece views; blank-until-entered paper dimensions; actual width-first/length-first shelf calculations; explicit confirmation; short-fabric warnings; SVG export; invalidation on edit; oversized-pattern rejection; cutting-dialog overflow checks at four widths.
 
 ## IMPLEMENTED BUT NOT FULLY TESTED
 
@@ -28,7 +30,7 @@ The user explicitly replaced the broad tailoring dashboard with a simple Hindi, 
 
 ## Android build status
 
-The Android project is synchronized with the new UI (version code 2). GitHub Actions run **46029694987**, source commit **1baf22e**, completed successfully: APK assembly, apksigner verification and artifact upload all passed. Artifact ID **15214505293** is `SilaiGuru-AI-testing-apk`. Download: https://github.com/pks3205/Silaai/actions/runs/46029694987/artifacts/15214505293 . Physical-device installation and native interactions remain untested. Local compilation is unavailable because this sandbox has no JDK/SDK.
+The Android project now targets version code 3 for the cutting guide. The following successful run is the **previous** version without cutting layouts: GitHub Actions run **46029694987**, source commit **1baf22e**, completed successfully: APK assembly, apksigner verification and artifact upload all passed. Artifact ID **15214505293** is `SilaiGuru-AI-testing-apk`. Download: https://github.com/pks3205/Silaai/actions/runs/46029694987/artifacts/15214505293 . Physical-device installation and native interactions remain untested. Local compilation is unavailable because this sandbox has no JDK/SDK.
 
 ## Data
 

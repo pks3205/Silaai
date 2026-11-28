@@ -30,3 +30,7 @@ Web build, deterministic tests and native project synchronization can be checked
 ## Current revision: blouse-only Hindi app
 
 The active web entry now renders only the Hindi blouse selector. Android versionCode is 2 and versionName is `0.2.0-blouse-testing`. The new storage adapter is `src/blouse/storage.ts` with its own versioned key. Old native record storage is retained but not surfaced or migrated. No backend is called by the active app. The older build instructions and device-storage cautions still apply, but the previous skirt/business/chat screens are not exposed.
+
+## Cutting-guide update
+
+Version code 3 (`0.3.0-blouse-cutting-testing`) adds the Hindi cutting-guide and measured single-layer placement tools. The same storage keys and app ID are retained. This source revision needs its own successful CI build; the older version-code-2 APK does not contain cutting layouts. Real Android interaction/printing is not verified by web tests.

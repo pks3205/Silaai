@@ -1,3 +1,4 @@
+import { CuttingGuide } from "./CuttingGuide";
 import { useEffect, useRef, useState } from "react";
 import {
   Scissors,
@@ -68,6 +69,7 @@ export function BlouseApp() {
     [category, setCategory] = useState("सभी"),
     [query, setQuery] = useState(""),
     [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [detailPanel, setDetailPanel] = useState("design");
   const [selected, setSelected] = useState<string | null>(null),
     [color, setColor] = useState("#97516a"),
     [sleeve, setSleeve] = useState("short"),
@@ -134,6 +136,7 @@ export function BlouseApp() {
     const d = blouseDesigns.find((d) => d.id === id);
     if (!d) return;
     setSelected(id);
+    setDetailPanel("design");
     setColor(saved?.color || d.color);
     setSleeve(saved?.sleeve || d.sleeve);
     setProjectName(saved?.name || "");
@@ -185,6 +188,20 @@ export function BlouseApp() {
       previousFocus.current?.focus();
     };
   }, [dialogOpen]);
+  useEffect(() => {
+    if (!selected) return;
+    document.querySelector(".bDialog")?.scrollTo(0, 0);
+    const timer = setTimeout(
+      () =>
+        document
+          .querySelector<HTMLElement>(
+            detailPanel === "cutting" ? ".cBack" : ".bClose",
+          )
+          ?.focus(),
+      40,
+    );
+    return () => clearTimeout(timer);
+  }, [detailPanel]);
   const favorite = async (id: string) => {
     const exists = state.favorites.includes(id);
     if (
@@ -559,6 +576,16 @@ export function BlouseApp() {
                           <ArrowUpRight size={19} />
                         </span>
                       </button>
+                      <button
+                        className="cCardEntry"
+                        onClick={() => {
+                          openDesign(item.id);
+                          setDetailPanel("cutting");
+                        }}
+                      >
+                        <Scissors size={14} />
+                        कटिंग समझें <ArrowRight size={14} />
+                      </button>
                     </article>
                   ))}
                 </div>
@@ -831,7 +858,14 @@ export function BlouseApp() {
       {dialogOpen && (
         <div className="bBackdrop" onClick={close}>
           <section
-            className={"bDialog " + (selected ? "bDesignDialog" : "")}
+            className={
+              "bDialog " +
+              (selected
+                ? detailPanel === "cutting"
+                  ? "bCuttingDialog"
+                  : "bDesignDialog"
+                : "")
+            }
             role="dialog"
             aria-modal="true"
             aria-labelledby="dialog-title"
@@ -840,7 +874,15 @@ export function BlouseApp() {
             <button className="bClose bIcon" aria-label="बंद करें" onClick={close}>
               <X size={21} />
             </button>
-            {d && (
+            {d && detailPanel === "cutting" && (
+              <CuttingGuide
+                key={d.id + sleeve}
+                design={d}
+                sleeve={sleeve}
+                onBack={() => setDetailPanel("design")}
+              />
+            )}
+            {d && detailPanel === "design" && (
               <>
                 <div className="bDetailArt">
                   <span className="bEyebrow">आपकी पसंद, एक नज़र में</span>
@@ -965,6 +1007,17 @@ export function BlouseApp() {
                       <Bookmark size={17} />
                     </button>
                   </form>
+                  <button
+                    className="bButton bOutline bFull cOpen"
+                    onClick={() => {
+                      setDetailPanel("cutting");
+                      setError("");
+                      document.querySelector(".bDialog")?.scrollTo(0, 0);
+                    }}
+                  >
+                    <Scissors size={18} /> कटिंग और कपड़े का लेआउट देखें{" "}
+                    <ArrowRight size={17} />
+                  </button>
                   <div className="bSmallTip">
                     <Info size={17} />
                     <span>{d.tip}</span>
