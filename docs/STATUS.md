@@ -1,3 +1,15 @@
+## Latest: guided studio 0.4.0 (2026-11-27)
+
+Default is now the simplified Hindi template → name → every part → layout → sewing flow. Three original illustrative practice kits, persisted projects/progress and backups; previous catalogue and measurement book retained at `?view=designs`. **Not fitted or tailor-validated patterns.**
+
+49 Node tests pass; production build, Capacitor sync, dependency audit (0 vulnerabilities), previous browser regression and new all-template studio browser journey pass at 360/393/768/1440 widths. No physical-device/fit/native-share validation. See [full scope, sources and limitations](GUIDED-STUDIO.md).
+
+Android code4 / `0.4.0-guided-blouse-testing`: [CI run 46115995602](https://github.com/pks3205/Silaai/actions/runs/46115995602) succeeded for source `7476889`, including assembly and signature verification. [Download artifact 15250844997](https://github.com/pks3205/Silaai/actions/runs/46115995602/artifacts/15250844997), ZIP 4,387,774 bytes. GitHub login/extraction required. Physical installation not tested.
+
+---
+
+## Historical release notes (older counts below)
+
 # Current feature status — Hindi blouse app
 
 The user explicitly replaced the broad tailoring dashboard with a simple Hindi, blouse-only experience. The old module roadmap is no longer the active UI scope.

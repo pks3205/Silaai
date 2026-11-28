@@ -22,4 +22,4 @@ All template measurements and diagrams here are original illustrative examples, 
 - `npm run build`, `npm run android:sync`, production dependency audit: pass, audit zero vulnerabilities.
 - `node tests/browser/studio.mjs`: all three templates, every part, every sewing step, both layouts, SVG downloads, name/progress reload, 360/393/768/1440 no horizontal overflow, no page errors.
 - Existing catalogue/cutting browser smoke also passes at four widths with `?view=designs`.
-- Android versionCode 4 / versionName 0.4.0-guided-blouse-testing; CI assembly pending at source commit time. User workflow untouched.
+- Android versionCode 4 / versionName 0.4.0-guided-blouse-testing; CI run 46115995602 succeeded for source 7476889: assembly, signature verification and upload passed. Artifact 15250844997 (4,387,774 bytes), https://github.com/pks3205/Silaai/actions/runs/46115995602/artifacts/15250844997 . User workflow untouched.
